@@ -448,6 +448,15 @@ public class SusConfig {
         @Name("Fix legacy GT container fast-transfer desync")
         @RequiresMcRestart
         public boolean fastTransferDesync = false;
+
+        @Comment({
+                "Refresh the cached item lists of ore dictionary recipe inputs on dedicated servers.",
+                "Without it, recipes can reject items added to an ore dictionary entry by scripts",
+                "(e.g. GroovyScript), even though JEI shows them as valid."
+        })
+        @Name("Fix ore dictionary recipe inputs on dedicated servers")
+        @RequiresMcRestart
+        public boolean oreDictCacheOnServer = true;
     }
 
     static {
