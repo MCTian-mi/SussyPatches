@@ -26,4 +26,19 @@ public abstract class CubeRendererStateMixin implements CRSExtension {
     public BlockPos sus$getPos() {
         return this.sus$pos;
     }
+
+    @Unique
+    private boolean sus$visualBase = false;
+
+    @Unique
+    @Override
+    public void sus$markVisualBase() {
+        this.sus$visualBase = true;
+    }
+
+    @Unique
+    @Override
+    public boolean sus$hasVisualBase() {
+        return this.sus$visualBase;
+    }
 }

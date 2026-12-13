@@ -107,6 +107,9 @@ public class VisualStateRenderer implements ICubeRenderer {
 
         } else { // For blocks rendering
 
+            // Mark before the layer check, so overlays in other layers are offset too
+            CRSExtension.cast(crs).sus$markVisualBase();
+
             BlockRenderLayer layer = crs.layer;
             if (!canRenderInLayer(layer)) return;
 
