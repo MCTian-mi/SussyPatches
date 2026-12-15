@@ -11,6 +11,7 @@
   "client": [
     "BlockMachineMixin",
     "CleaningMaintenanceHatchMixin",
+    "CoverDigitalInterfaceMixin",
     "CubeRendererStateMixin",
     "MetaTileEntityRendererMixin",
     "MultiblockControllerBaseMixin",
