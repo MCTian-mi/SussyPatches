@@ -1,5 +1,6 @@
 package dev.tianmi.sussypatches.core.mixin.feature.connectedtextures;
 
+import dev.tianmi.sussypatches.client.renderer.textures.ConnectedTextures;
 import gregtech.client.renderer.texture.cube.OrientedOverlayRenderer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -13,6 +14,6 @@ public abstract class OrientedOverlayRendererMixin {
                at = @At(value = "INVOKE",
                         target = "Lgregtech/client/utils/RenderUtil;adjustTrans(Lcodechicken/lib/vec/Matrix4;Lnet/minecraft/util/EnumFacing;I)Lcodechicken/lib/vec/Matrix4;"))
     private int fixZFighting(int original) {
-        return 10 * original;
+        return ConnectedTextures.isVisualBaseContext() ? 10 * original : original;
     }
 }

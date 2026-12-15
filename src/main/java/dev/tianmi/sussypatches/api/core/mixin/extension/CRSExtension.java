@@ -20,4 +20,11 @@ public interface CRSExtension {
     CubeRendererState sus$withPos(BlockPos pos);
 
     BlockPos sus$getPos();
+
+    /// Marks that the base texture of the block being rendered is drawn by a
+    /// [dev.tianmi.sussypatches.client.renderer.textures.cube.VisualStateRenderer].
+    /// Overlays only need to be offset against such bases.
+    void sus$markVisualBase();
+
+    boolean sus$hasVisualBase();
 }

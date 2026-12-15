@@ -1,5 +1,6 @@
 package dev.tianmi.sussypatches.client.renderer.textures;
 
+import dev.tianmi.sussypatches.api.core.mixin.extension.CRSExtension;
 import dev.tianmi.sussypatches.api.util.SusMods;
 import dev.tianmi.sussypatches.client.renderer.textures.cube.VisualStateRenderer;
 import gregtech.api.capability.IDataAccessHatch;
@@ -7,6 +8,7 @@ import gregtech.api.capability.IObjectHolder;
 import gregtech.api.metatileentity.multiblock.IMultiblockAbilityPart;
 import gregtech.api.metatileentity.multiblock.IMultiblockPart;
 import gregtech.api.metatileentity.multiblock.MultiblockAbility;
+import gregtech.client.renderer.CubeRendererState;
 import gregtech.client.renderer.ICubeRenderer;
 import gregtech.client.renderer.texture.Textures;
 import gregtech.common.ConfigHolder;
@@ -94,7 +96,17 @@ public class ConnectedTextures {
     }
 
     public static boolean shouldOffset(ICubeRenderer overlay) {
-        return !NONE_OVERLAYS.contains(overlay);
+        return !NONE_OVERLAYS.contains(overlay) && isVisualBaseContext();
+    }
+
+    /// Whether overlays rendered now may z-fight with a [VisualStateRenderer] base.
+    /// In world, only blocks whose base was drawn by a [VisualStateRenderer] need the offset,
+    /// so addon casings made of [gregtech.client.renderer.texture.cube.SimpleOverlayRenderer]
+    /// and cover overlays on ordinary machines stay where GT puts them.
+    /// Without a [CubeRendererState] (e.g. item rendering) the old behavior is kept.
+    public static boolean isVisualBaseContext() {
+        CubeRendererState crs = Textures.RENDER_STATE.get();
+        return crs == null || CRSExtension.cast(crs).sus$hasVisualBase();
     }
 
     private static ICubeRenderer fromBoilerPart(@Nullable IMultiblockPart part,
